@@ -1,4 +1,4 @@
-# MORPHEUS: Clustering a Million Time Series in Minutes, Entirely in the Frequency Domain
+# MORPHEUS: Million-Scale Time-Series Clustering Entirely in the Frequency Domain
 
 This repository contains PM (Phase Morphing), a frequency-domain-only distance measure, MORPHEUS, a frequency-domain-only
 clustering algorithm, and the baselines they are compared with.
