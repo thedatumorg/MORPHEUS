@@ -1,0 +1,8 @@
+# Python 3.10 - 3.12
+numpy==2.0.2
+numba==0.60.0
+llvmlite==0.43.0
+rocket-fft==0.4.1
+scipy==1.14.1
+h5py==3.12.1
+scikit-learn==1.5.2

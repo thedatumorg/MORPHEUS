@@ -1,0 +1,4 @@
+*__pycache__/
+results/
+UCR_DATASETS/
+z_norm_uni_data_concat/
