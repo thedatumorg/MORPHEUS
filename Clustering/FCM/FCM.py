@@ -1,6 +1,6 @@
 """FCM: fuzzy C-means on cepstral coefficients (Maharaj and D'Urso, 2011), m = 2, stop when the largest membership change is below 1e-5.
-The paper gives no default number of cepstral coefficients; p = max(4, floor(L / 64)) is used. Options "np" and "lnp" select the
-normalized and log normalized periodogram.
+The number of cepstral coefficients is p = ceil(sqrt(L)), the minimum the paper suggests in Sec. 4.4; a positive "p" sets a fixed
+number instead. Options "np" and "lnp" select the normalized and log normalized periodogram.
 """
 import os
 for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "NUMBA_NUM_THREADS"):
@@ -21,7 +21,7 @@ TAU = 1e-5
 def make_features(x, params):
     if params["feature"] == "cp":
         T = x.shape[1]
-        p = int(params["p"]) if int(params["p"]) > 0 else max(4, T // 64)
+        p = int(params["p"]) if int(params["p"]) > 0 else math.ceil(math.sqrt(T))
         return fu.cp_features(x, p)
     return fu.np_features(x, 1 if params["feature"] == "lnp" else 0)
 

@@ -153,4 +153,4 @@ dataset name and the iteration number, which is shared by all partitional method
 | Number of bins of PM | selected from the training set |
 | Hardware use | one CPU core, one thread |
 | Runtime | wall-clock, including the offline Fourier transform; compilation excluded |
-| Baseline parameters | DFT k-Means: energy 0.99; FCM: cepstral coefficients, m = 2, p = max(4, L // 64); PER-HC: complete linkage |
+| Baseline parameters | DFT k-Means: energy 0.99; FCM: cepstral coefficients, m = 2, p = ceil(sqrt(L)); PER-HC: complete linkage |
