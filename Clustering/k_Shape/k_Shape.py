@@ -282,4 +282,4 @@ def run_dataset(X, k, init_idx, fallback, params):
     return {"labels": idx, "runtime_s": end_time - start_time, "offline_s": tm[3],
             "breakdown": {"centroid_update_s": tm[0], "assignment_s": tm[1]},
             "extras": {"iterations": int(tm[2]), "fft_size": 1 << (2 * x.shape[1] - 1).bit_length(),
-                       "eigsh_fallbacks": int(STATS["eigsh_fallbacks"]), "stored_bytes": int(tm[4] + 8 * L * L)}}
+                       "eigsh_fallbacks": int(STATS["eigsh_fallbacks"]), "stored_bytes": int(tm[4]), "matrix_bytes": int(8 * L * L)}}   # the L x L eigen matrix is working memory, not storage

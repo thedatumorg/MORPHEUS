@@ -38,4 +38,4 @@ def run_dataset(X, k, init_idx, fallback, params):
     return {"labels": labels.astype(np.int64), "runtime_s": end_time - start_time, "offline_s": offline,
             "breakdown": {"distance_matrix_s": t_dm, "linkage_s": t_hc},
             "extras": {"iterations": 1, "fft_size": int(Np), "n_bins": int(P.shape[1]),
-                       "stored_bytes": int(P.nbytes + cond.nbytes), "raw_bytes": int(x.nbytes)}}
+                       "stored_bytes": int(P.nbytes), "matrix_bytes": int(cond.nbytes), "raw_bytes": int(x.nbytes)}}   # the distance matrix is not storage
