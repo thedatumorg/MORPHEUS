@@ -142,17 +142,39 @@ print(adjusted_rand_score(y, labels))
 The Python call draws its own random initialization from `seed`. The experiment script uses an initialization determined by the
 dataset name and the iteration number, which is shared by all partitional methods.
 
+## Scalability Data
+
+Code is under the [Scalability](Scalability) folder. The synthetic datasets of the scalability experiments are generated from the
+real series of `UWaveGestureLibraryZ`, which is part of the clustering datasets above, with a class-conditional smoothed
+bootstrap. The generator uses fixed seeds, and every size is a separate dataset.
+
+```shell
+python3 Scalability/generate_scalability_data.py --preset clustering --base-dir $DATASET_DIR$ --out $SAVE_DIR$/clustering --max-file-gb 100 --max-ram-gb 100
+python3 Scalability/generate_scalability_data.py --preset distance --base-dir $DATASET_DIR$ --out $SAVE_DIR$/distance --max-file-gb 100 --max-ram-gb 100
+```
+
+The clustering data need about 12 GB of disk space and the distance data about 1 GB. Add `--small` to generate only the small
+sizes. The clustering datasets have the layout of the clustering datasets above; distance datasets also hold the queries
+(`_QUERY.h5`, `_QLABEL.h5`). The timing scripts of the scalability experiments are not included.
+
 ## Experimental settings
 
 | Setting | Value |
 |---|---|
-| Datasets | 128 UCR datasets, Z-score normalized |
-| Distance evaluation | 1-NN on the predefined train-test split |
-| Clustering | train and test merged; number of clusters = number of classes |
-| Maximum iterations | 100 |
-| Initialization | random, the same for the partitional methods; results averaged over five iterations |
-| Energy ratio | 0.99 (sensitivity: 0.95, 0.90) |
-| Number of bins of PM | selected from the training set |
+| Datasets | 128 UCR datasets, Z-score normalized; 40 to 24,000 time series per dataset, lengths 15 to 2,844 |
+| Distance evaluation | 1-NN classification accuracy on the predefined train-test split |
+| Distance baselines | ED, SBD, PER (as implemented in TSclust), TROUT, Phase slope (adapted from the Phase Slope Index) |
+| Clustering evaluation | train and test merged; number of clusters = number of classes; ARI and NMI |
+| Clustering baselines | k-Means, k-Shape, FASA, DFT k-Means, PER-HC, FCM |
+| Number of retained bins | selected without labels: from the training set for classification, from the entire dataset for clustering |
+| Energy ratio | 0.99 for PM, MORPHEUS, and DFT k-Means (sensitivity of PM and MORPHEUS: 0.95, 0.90) |
+| Baseline parameters | PER and PER-HC: TSclust defaults; FCM: p = ceil(sqrt(L)) cepstral coefficients, m = 2 |
+| Initialization | the same initial partitions for the iterative clustering algorithms; results averaged over five runs |
+| Maximum iterations | 100 (FCM: 10,000) |
+| Runtime | wall-clock, including preprocessing; data loading and compilation excluded |
+| Storage | time-series representations and cached comparison data, excluding clustering state and temporary working memory; training set for classification, entire dataset for clustering; 1 MB = 2^20 bytes |
+| Scalability | synthetic data with up to 10^9 comparisons (PM), 10^6 series (MORPHEUS), and length 2^19; 8 clusters, 100 iterations, five runs |
+| Statistical tests | Wilcoxon (alpha = 0.01); Friedman followed by post-hoc Nemenyi (alpha = 0.05) |
 | Hardware use | one CPU core, one thread |
-| Runtime | wall-clock, including the offline Fourier transform; compilation excluded |
-| Baseline parameters | DFT k-Means: energy 0.99; FCM: cepstral coefficients, m = 2, p = ceil(sqrt(L)); PER-HC: complete linkage |
+| Platform | dual AMD EPYC 7713 CPUs (64 cores each), 1 TB RAM, Ubuntu 22.04.3 LTS |
+| Software | Python 3.10 to 3.12, NumPy 2.0.2, Numba 0.60.0, rocket-fft 0.4.1 |
