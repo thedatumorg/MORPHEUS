@@ -20,7 +20,9 @@ Code is under the [Distance_Measure](Distance_Measure) folder.
 ### 1. Getting the datasets
 
 1-NN classification uses the 128 datasets of the UCR archive with their predefined train-test split, in this layout
-(comma-separated text, one series per line, the label first; equal length, no missing values):
+(comma-separated text, one series per line, the label first; equal length, no missing values). The preprocessed archive is
+available as [UCR_DATASETS.zip](https://drive.google.com/file/d/1aeVgiWmLgrzV3N_a2LzSDDYJQsc5gshL/view?usp=sharing) (327 MB);
+unzip it in the repository root:
 
 ```
 UCR_DATASETS/
